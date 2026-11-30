@@ -9,7 +9,16 @@ export const Route = createRootRoute({
   // (src/seo.config.ts). A page that wants its own title sets head() in its own route file.
   head: (ctx) => {
     const seo = seoHead(ctx)
-    return { ...seo, links: [...seo.links, { rel: 'stylesheet', href: appCss }] }
+    return {
+      ...seo,
+      links: [
+        ...seo.links,
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap' },
+        { rel: 'stylesheet', href: appCss },
+      ],
+    }
   },
   shellComponent: RootDocument,
   component: RootLayout,
@@ -31,7 +40,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
-  return <Outlet />
+  return <div className="min-h-screen bg-background text-text"><Outlet /></div>
 }
 
 function NotFound() {
@@ -39,7 +48,7 @@ function NotFound() {
     <main className="flex min-h-screen items-center justify-center p-8 text-center">
       <div>
         <h1 className="text-3xl font-semibold">Page not found</h1>
-        <p className="mt-2 text-neutral-500">The page you are looking for does not exist.</p>
+        <p className="mt-2 text-primary">The page you are looking for does not exist.</p>
       </div>
     </main>
   )

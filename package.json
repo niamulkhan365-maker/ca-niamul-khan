@@ -1,8 +1,9 @@
 {
-  "name": "untitled-project",
+  "name": "please-change-the-website-colour",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "please change the website colour",
   "scripts": {
     "dev": "vite dev --config vite.config.cloudflare.ts --port 3000",
     "build": "vite build --config vite.config.cloudflare.ts",
@@ -10,8 +11,8 @@
     "start:railway": "node .output/server/index.mjs",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
-    "db:migrate:local": "wrangler d1 migrations apply untitled-project-db --local",
-    "db:migrate": "wrangler d1 migrations apply untitled-project-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply please-change-the-website-colour-db --local",
+    "db:migrate": "wrangler d1 migrations apply please-change-the-website-colour-db --remote",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {

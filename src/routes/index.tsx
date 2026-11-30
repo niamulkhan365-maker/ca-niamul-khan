@@ -1,88 +1,76 @@
-import type { ReactNode } from 'react'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
-// Placeholder shown until the first version of this app is built: replace this whole file with the app's home page.
-export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: 'Your app is on its way' }] }),
-  component: Placeholder,
-})
+export const Route = createFileRoute('/')({ component: Home })
 
-const STYLES = `
-@keyframes bc-rise { 0%, 6% { opacity: 0; transform: translateY(8px) } 16%, 78% { opacity: 1; transform: none } 90%, 100% { opacity: 0; transform: translateY(-4px) } }
-@keyframes bc-glow { 0%, 100% { opacity: 0.45; transform: scale(0.92) } 50% { opacity: 0.9; transform: scale(1.06) } }
-@keyframes bc-sheen { from { background-position: 200% 0 } to { background-position: -200% 0 } }
-@keyframes bc-slide { from { transform: translateX(-100%) } to { transform: translateX(300%) } }
-.bc-rise { animation: bc-rise 5.6s cubic-bezier(0.2, 0.7, 0.2, 1) infinite both }
-.bc-glow { background: radial-gradient(closest-side, rgba(240, 120, 40, 0.28), transparent); animation: bc-glow 4s ease-in-out infinite }
-.bc-sheen { background-image: linear-gradient(90deg, #27272a 0%, #3f3f46 50%, #27272a 100%); background-size: 200% 100%; animation: bc-sheen 2.4s linear infinite }
-.bc-ember { background-image: linear-gradient(135deg, #ffb972, #e55b00) }
-.bc-slide { animation: bc-slide 1.6s ease-in-out infinite }
-@media (prefers-reduced-motion: reduce) { .bc-rise, .bc-glow, .bc-sheen, .bc-slide { animation: none } }
-`
+const palette = [
+  { name: 'Background', hex: '#f7f7f7', color: 'bg-background', dark: false },
+  { name: 'Surface', hex: '#ffffff', color: 'bg-surface', dark: false },
+  { name: 'Text', hex: '#202020', color: 'bg-text', dark: true },
+  { name: 'Primary', hex: '#303030', color: 'bg-primary', dark: true },
+  { name: 'Accent', hex: '#898989', color: 'bg-accent', dark: false },
+]
 
-/** The pieces of a page, appearing one after another as if the app were putting itself together. */
-function Piece({ delay, className, children }: { delay: number; className: string; children?: React.ReactNode }) {
+function Home() {
   return (
-    <div className={`bc-rise ${className}`} style={{ animationDelay: `${delay}s` }}>
-      {children}
+    <div className="mx-auto max-w-[1440px] px-6 sm:px-12 lg:px-20">
+      <header className="flex min-h-24 items-center justify-between gap-4 border-b border-accent/25 sm:min-h-28">
+        <Link to="/" className="flex items-center gap-3 text-lg font-semibold tracking-[-0.06em]" aria-label="Monochrome home">
+          <span className="flex size-7 items-center justify-center bg-text" aria-hidden="true"><span className="size-3 border border-surface" /></span>
+          monochrome.
+        </Link>
+        <span className="text-[10px] font-medium uppercase tracking-[0.18em] sm:text-xs">Theme preview</span>
+      </header>
+
+      <main>
+        <section className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16 lg:py-28" aria-labelledby="intro-heading">
+          <div className="min-w-0">
+            <p className="mb-7 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em]"><span className="h-px w-8 bg-accent" aria-hidden="true" /> A study in simplicity</p>
+            <h1 id="intro-heading" className="font-heading text-[clamp(3.3rem,7.8vw,7.5rem)] leading-[1.02] font-medium tracking-[-0.075em]">Less colour.<br />More clarity.</h1>
+            <p className="mt-8 max-w-sm text-sm leading-7 text-primary sm:text-base">A crisp monochrome palette. Thoughtful typography. Space for what matters.</p>
+            <Link to="/" hash="palette" className="mt-9 inline-flex min-h-12 items-center justify-center gap-8 bg-primary px-6 text-sm font-medium text-surface transition-colors hover:bg-text focus-visible:outline-offset-4">Explore the palette <span aria-hidden="true">↘</span></Link>
+          </div>
+
+          <div className="relative isolate aspect-square w-full max-w-[400px] justify-self-center bg-surface p-8 sm:p-10 lg:justify-self-end" role="img" aria-label="Geometric composition of black, grey and white circles">
+            <div className="absolute inset-x-8 top-8 flex items-center justify-between text-[9px] font-medium uppercase tracking-[0.15em] sm:inset-x-10 sm:top-10" aria-hidden="true"><span>Form & balance</span><span>01 / 05</span></div>
+            <div className="absolute top-[24%] left-[19%] size-[53%] rounded-full bg-text" />
+            <div className="absolute top-[40%] left-[39%] size-[43%] rounded-full bg-accent mix-blend-multiply" />
+            <div className="absolute top-[33%] left-[30%] size-[42%] rounded-full border border-surface/70" />
+            <span className="absolute right-8 bottom-8 left-8 border-t border-accent/25 pt-3 text-[9px] uppercase tracking-[0.15em] sm:right-10 sm:bottom-10 sm:left-10" aria-hidden="true">Nothing extra. Everything intentional.</span>
+          </div>
+        </section>
+
+        <section id="palette" className="border-t border-accent/25 py-10 sm:py-14" aria-labelledby="palette-heading">
+          <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="palette-heading" className="text-lg font-medium tracking-[-0.04em]">The colour palette</h2>
+            <span className="text-[10px] uppercase tracking-[0.14em]">Five tones. One clear direction.</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-5">
+            {palette.map((tone, index) => (
+              <article key={tone.name} className="min-w-0">
+                <div className={`flex aspect-[2/1] items-end justify-between border border-accent/20 p-4 md:aspect-[1.35/1] ${tone.color} ${tone.dark ? 'text-surface' : 'text-text'}`}>
+                  <span className="text-[10px] font-medium">0{index + 1}</span>
+                  <span className={`size-2 rounded-full ${tone.dark ? 'bg-surface' : 'bg-text'}`} aria-hidden="true" />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 py-3 text-[11px]"><h3 className="font-medium">{tone.name}</h3><span className="font-mono text-primary">{tone.hex}</span></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-14 grid border border-accent/25 sm:mb-20 md:grid-cols-2" aria-label="Typography and design direction">
+          <div className="flex min-w-0 flex-wrap items-end justify-between gap-6 bg-surface p-7 sm:p-9">
+            <div><p className="text-[10px] font-medium uppercase tracking-[0.16em]">The typography</p><h2 className="mt-5 text-5xl font-medium tracking-[-0.06em]">Inter<span className="text-accent">.</span></h2><p className="mt-3 text-xs text-primary">Clear, balanced, quietly confident.</p></div>
+            <span className="text-5xl tracking-[-0.07em] text-accent" aria-hidden="true">Aa</span>
+          </div>
+          <div className="flex min-w-0 flex-col justify-between gap-7 bg-primary p-7 text-surface sm:p-9">
+            <p className="text-[10px] font-medium uppercase tracking-[0.16em]">The approach</p>
+            <p className="max-w-sm text-2xl leading-tight font-normal tracking-[-0.04em] sm:text-3xl">Good design doesn’t need<br className="hidden sm:block" /> to raise its voice.</p>
+            <p className="text-[11px] text-surface">Sharp edges. Soft neutrals. A little breathing room.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-accent/25 py-7 text-[10px] uppercase tracking-[0.14em]"><span>Monochrome — crisp & minimal</span><span>Designed with intention</span></footer>
     </div>
-  )
-}
-
-function Placeholder() {
-  return (
-    // data-monstarx-starter tells the workspace this is still the placeholder and not the app, so a
-    // preview left showing it after the home page was written is reloaded instead of sat on.
-    <main
-      data-monstarx-starter=""
-      className="fixed inset-0 flex flex-col items-center justify-center gap-10 overflow-hidden bg-neutral-950 p-6 text-center text-neutral-100"
-    >
-      <style>{STYLES}</style>
-      <div className="relative w-72 max-w-full">
-        <div className="bc-glow absolute -inset-16 rounded-full" />
-        <div className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 text-left shadow-2xl">
-          <div className="flex items-center gap-1.5 border-b border-neutral-800 px-3 py-2.5">
-            <span className="size-2 rounded-full bg-neutral-700" />
-            <span className="size-2 rounded-full bg-neutral-700" />
-            <span className="size-2 rounded-full bg-neutral-700" />
-            <span className="bc-sheen ml-3 h-2 flex-1 rounded-full" />
-          </div>
-          <div className="flex flex-col gap-4 p-4">
-            <Piece delay={0} className="flex items-center justify-between">
-              <span className="bc-ember h-2.5 w-14 rounded-full" />
-              <span className="flex gap-2">
-                <span className="h-2 w-6 rounded-full bg-neutral-700" />
-                <span className="h-2 w-6 rounded-full bg-neutral-700" />
-                <span className="h-2 w-6 rounded-full bg-neutral-700" />
-              </span>
-            </Piece>
-            <Piece delay={0.3} className="flex flex-col gap-2 pt-2">
-              <span className="bc-sheen h-3.5 w-4/5 rounded-full" />
-              <span className="bc-sheen h-3.5 w-3/5 rounded-full" />
-            </Piece>
-            <Piece delay={0.6} className="flex flex-col gap-1.5">
-              <span className="h-2 w-full rounded-full bg-neutral-800" />
-              <span className="h-2 w-5/6 rounded-full bg-neutral-800" />
-            </Piece>
-            <Piece delay={0.9} className="flex gap-2">
-              <span className="bc-ember h-6 w-20 rounded-md" />
-              <span className="h-6 w-16 rounded-md border border-neutral-700" />
-            </Piece>
-            <div className="grid grid-cols-3 gap-2 pt-1">
-              <Piece delay={1.2} className="h-14 rounded-lg border border-neutral-800 bg-neutral-800/60" />
-              <Piece delay={1.4} className="h-14 rounded-lg border border-neutral-800 bg-neutral-800/60" />
-              <Piece delay={1.6} className="h-14 rounded-lg border border-neutral-800 bg-neutral-800/60" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="flex max-w-sm flex-col items-center gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">Your app is on its way</h1>
-        <p className="text-sm leading-relaxed text-neutral-400">It will appear here as soon as the first version is built.</p>
-        <div className="mt-1 h-1 w-40 overflow-hidden rounded-full bg-neutral-800">
-          <div className="bc-slide bc-ember h-full w-1/3 rounded-full" />
-        </div>
-      </div>
-    </main>
   )
 }

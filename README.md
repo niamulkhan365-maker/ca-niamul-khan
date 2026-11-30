@@ -1,4 +1,6 @@
-# Untitled project
+# Please Change The Website Colour
+
+please change the website colour
 
 Generated with [MonstarX](https://github.com/) — a full-stack **TanStack Start** app (React 19, TanStack Router, server functions, Tailwind CSS v4).
 
@@ -17,7 +19,7 @@ npm run dev                      # http://localhost:3000
 
 ```bash
 npx wrangler login
-npx wrangler d1 create untitled-project-db   # copy the database_id into wrangler.jsonc
+npx wrangler d1 create please-change-the-website-colour-db   # copy the database_id into wrangler.jsonc
 npm run db:migrate                                 # applies migrations/ to the remote database
 npx wrangler secret put BETTER_AUTH_SECRET
 npm run deploy
