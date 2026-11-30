@@ -1,13 +1,39 @@
 @import "tailwindcss";
 
 @theme {
+  --color-background: #050f1f;
+  --color-surface: #0a1c38;
+  --color-text: #f8f5ef;
+  --color-primary: #d4a843;
+  --color-accent: #243a5e;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Theme variants — switched via data-theme on <html> */
+:root,
+[data-theme="navy"] {
+  --color-background: #050f1f;
+  --color-surface: #0a1c38;
+  --color-text: #f8f5ef;
+  --color-primary: #d4a843;
+  --color-accent: #243a5e;
+}
+
+[data-theme="ivory"] {
+  --color-background: #f8f5ef;
+  --color-surface: #ffffff;
+  --color-text: #0a1c38;
+  --color-primary: #a67c1a;
+  --color-accent: #e2d9c6;
+}
+
+[data-theme="mono"] {
   --color-background: #ffffff;
   --color-surface: #ffffff;
   --color-text: #111111;
   --color-primary: #0a0a0a;
   --color-accent: #d4d4d4;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -15,6 +41,7 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-background);
   color: var(--color-text);
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 @layer base {
@@ -24,12 +51,12 @@ body {
   }
 
   button {
-    color: var(--color-text);
+    color: inherit;
   }
 
   ::selection {
     background: var(--color-primary);
-    color: var(--color-surface);
+    color: var(--color-background);
   }
 
   :focus-visible {
