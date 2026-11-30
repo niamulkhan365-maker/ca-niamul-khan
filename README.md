@@ -1,6 +1,6 @@
-# Please Change The Website Colour
+# Monochrome Theme Preview
 
-please change the website colour
+A single-page preview of a monochrome website theme, showing the five-colour grey palette, Inter typography and a minimal sharp-edged layout.
 
 Generated with [MonstarX](https://github.com/) — a full-stack **TanStack Start** app (React 19, TanStack Router, server functions, Tailwind CSS v4).
 
@@ -19,7 +19,7 @@ npm run dev                      # http://localhost:3000
 
 ```bash
 npx wrangler login
-npx wrangler d1 create please-change-the-website-colour-db   # copy the database_id into wrangler.jsonc
+npx wrangler d1 create monochrome-theme-preview-db   # copy the database_id into wrangler.jsonc
 npm run db:migrate                                 # applies migrations/ to the remote database
 npx wrangler secret put BETTER_AUTH_SECRET
 npm run deploy

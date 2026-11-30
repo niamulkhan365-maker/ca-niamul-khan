@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "please-change-the-website-colour",
+  "name": "monochrome-theme-preview",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": [
     "nodejs_compat"
@@ -12,7 +12,7 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "please-change-the-website-colour-db",
+      "database_name": "monochrome-theme-preview-db",
       "database_id": "4e08831b-1a38-48cc-b96a-5ed9284434c0",
       "migrations_dir": "migrations"
     }

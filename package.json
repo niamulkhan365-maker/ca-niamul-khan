@@ -1,9 +1,9 @@
 {
-  "name": "please-change-the-website-colour",
+  "name": "monochrome-theme-preview",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "please change the website colour",
+  "description": "A single-page preview of a monochrome website theme, showing the five-colour grey palette, Inter typography and a minimal sharp-edged layout.",
   "scripts": {
     "dev": "vite dev --config vite.config.cloudflare.ts --port 3000",
     "build": "vite build --config vite.config.cloudflare.ts",
@@ -11,8 +11,8 @@
     "start:railway": "node .output/server/index.mjs",
     "typecheck": "tsc --noEmit",
     "deploy": "npm run build && wrangler deploy",
-    "db:migrate:local": "wrangler d1 migrations apply please-change-the-website-colour-db --local",
-    "db:migrate": "wrangler d1 migrations apply please-change-the-website-colour-db --remote",
+    "db:migrate:local": "wrangler d1 migrations apply monochrome-theme-preview-db --local",
+    "db:migrate": "wrangler d1 migrations apply monochrome-theme-preview-db --remote",
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
