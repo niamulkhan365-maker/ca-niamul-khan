@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "untitled-project",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "untitled-project-db",
+      "database_id": "4e08831b-1a38-48cc-b96a-5ed9284434c0",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
